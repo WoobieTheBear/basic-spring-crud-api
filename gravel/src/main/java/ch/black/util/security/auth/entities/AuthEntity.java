@@ -119,7 +119,7 @@ public class AuthEntity {
 
     @Override
     public String toString() {
-        return "{\"id\": \"" + id + "\", \"email\": \"" + email + "\", \"name\": \"" + entityName + "\", \"password\": \"" + password + 
+        return "{\"id\": \"" + id + "\", \"email\": \"" + email + "\", \"name\": \"" + entityName +
             "\", \"group\": \"" + group + "\", \"active\": \"" + active + "\", \"permissions\": \"" + permissions + "\"}";
     }
     

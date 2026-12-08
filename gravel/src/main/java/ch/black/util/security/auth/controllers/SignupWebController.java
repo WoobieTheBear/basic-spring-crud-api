@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import ch.black.util.security.auth.dtos.SignupFormDTO;
 import ch.black.util.security.auth.entities.AuthEntity;
 import ch.black.util.security.auth.services.AuthEntityService;
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
 @Controller
@@ -43,7 +42,7 @@ public class SignupWebController {
     public String processSignup(
 			@Valid @ModelAttribute("user") SignupFormDTO signupDTO,
 			BindingResult result,
-			HttpSession session, Model model
+			Model model
     ) {
 
 		String userName = signupDTO.getName();
@@ -65,9 +64,6 @@ public class SignupWebController {
         // create user account and store in the databse
         entityService.save(signupDTO);
         
-		// place user in the web http session for later use
-		session.setAttribute("user", signupDTO);
-
         return "security/signup-success";
     }
 

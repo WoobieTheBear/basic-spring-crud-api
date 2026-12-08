@@ -18,6 +18,7 @@
                         <p>Action</p>
                     </div>
                 </div>
+                <form id="delete-form" action="#" th:action="@{/people/delete}" method="POST"></form>
                 <div class="table">
                     <div class="id-grid-5" th:each="person : ${people}">
                         <p th:text="${person.getId()}"></p>
@@ -29,12 +30,11 @@
                                 th:href="@{/people/form(personId=${person.id})}"
                                 sec:authorize="hasAuthority('POWER')"
                             >update</a>
-                            <a class="btn danger" 
-                                th:href="@{/people/delete(personId=${person.id})}"
+                            <button class="danger" form="delete-form"
+                                name="personId" th:value="${person.id}"
                                 sec:authorize="hasAuthority('POWER')"
-                                onclick="if (!confirm('Are you sure about that?')) return false">
-                                delete
-                            </a>
+                                onclick="return confirm('Are you sure about that?')"
+                            >delete</button>
                         </p>
                     </div>
                     <div class="id-grid-5">

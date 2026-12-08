@@ -233,7 +233,7 @@ public class PeopleWebController {
         return "redirect:/people/list";
     }
 
-    @GetMapping("/delete")
+    @PostMapping("/delete")
     public String deletePerson(@RequestParam(value = "personId", required = false) Long personId, Model model) {
         if (personId != null) {
             personService.delete(personId);

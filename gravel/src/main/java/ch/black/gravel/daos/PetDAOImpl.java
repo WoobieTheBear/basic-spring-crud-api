@@ -51,24 +51,6 @@ public class PetDAOImpl implements PetDAO {
     }
 
     @Override
-    public List<Pet> findExisting(List<Pet> values) {
-        String queryString = "FROM Pet WHERE ";
-        int index = 1;
-        for (Pet value : values) {
-            queryString += "name='" + value.getName() + "' ";
-            if (index < values.size()) {
-                queryString += " OR ";
-            }
-            index ++;
-        }
-        System.out.println("findExisting() " + queryString);
-
-        TypedQuery<Pet> query = entityManager.createQuery(queryString, Pet.class);
-        
-        return query.getResultList();
-    }
-
-    @Override
     @Transactional
     public void delete(long id) {
         Pet entry = entityManager.find(Pet.class, id);

@@ -20,6 +20,7 @@
                         <p>Action</p>
                     </div>
                 </div>
+                <form id="delete-form" action="#" th:action="@{/workcontracts/delete}" method="POST"></form>
                 <div class="table">
                     <div class="id-grid-7" th:each="entry : ${entries}">
                         <p th:text="${entry.getId()}"></p>
@@ -30,10 +31,10 @@
                         <p th:text="${entry.getContractWorkload()}"></p>
                         <p class="col-2">
                             <a class="btn action" th:href="@{/workcontracts/form(contractId=${entry.id})}">update</a>
-                            <a class="btn danger" th:href="@{/workcontracts/delete(contractId=${entry.id})}"
-                                onclick="if (!confirm('Are you sure about that?')) return false">
-                                delete
-                            </a>
+                            <button class="danger" form="delete-form"
+                                name="contractId" th:value="${entry.id}"
+                                onclick="return confirm('Are you sure about that?')"
+                            >delete</button>
                         </p>
                     </div>
                     <div class="id-grid-7">

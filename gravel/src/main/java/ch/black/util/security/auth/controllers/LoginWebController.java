@@ -2,6 +2,7 @@ package ch.black.util.security.auth.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class LoginWebController {
@@ -11,7 +12,7 @@ public class LoginWebController {
         return "security/login";
     }
 
-    @GetMapping("/accessDenied")
+    @RequestMapping("/accessDenied")
     public String accessDenied() {
         return "security/access-denied";
     }

@@ -18,7 +18,7 @@ public class SignupFormDTO {
     private String name;
 
 	@NotNull(message = "The password is required")
-	@Size(min = 3, message = "The password needs at least 9 characters")
+	@Size(min = 9, message = "The password needs at least 9 characters")
     private String password;
 
     public SignupFormDTO() {
@@ -50,7 +50,7 @@ public class SignupFormDTO {
 
     @Override
     public String toString() {
-        return "SignupFormDTO [email=" + email + ", name=" + name + ", password=" + password + "]";
+        return "SignupFormDTO [email=" + email + ", name=" + name + "]";
     }
 
 }

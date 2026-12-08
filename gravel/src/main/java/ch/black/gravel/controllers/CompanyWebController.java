@@ -49,7 +49,7 @@ public class CompanyWebController {
         return "redirect:/companies/list";
     }
 
-    @GetMapping("/delete")
+    @PostMapping("/delete")
     public String deletePerson(@RequestParam(value = "companyId", required = false) Long companyId, Model model) {
         if (companyId != null) {
             service.delete(companyId);

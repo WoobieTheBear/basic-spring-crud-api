@@ -85,7 +85,7 @@ public class ContractWebController {
         return "redirect:/workcontracts/list";
     }
 
-    @GetMapping("/delete")
+    @PostMapping("/delete")
     public String deletePerson(@RequestParam(value = "contractId", required = false) Long contractId, Model model) {
         if (contractId != null) {
             contractService.deleteById(contractId);

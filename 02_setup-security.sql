@@ -1,3 +1,12 @@
+\set ON_ERROR_STOP on
+-- [INFO]: the password is read from the environment variable DEMO_PASSWORD (needs psql 15 or newer)
+\getenv demo_password DEMO_PASSWORD
+\if :{?demo_password}
+\else
+  \warn 'DEMO_PASSWORD is not set, see README.md'
+  \quit
+\endif
+
 \connect tutorial_db;
 
 
@@ -76,11 +85,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON auth_access_tuple TO tutorial_
 
 
 
+-- pgcrypto creates the same bcrypt hashes as the BCryptPasswordEncoder
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 -- insert some test users [TODO: delete if in production]
 INSERT INTO auth_entity VALUES 
-(1, 'john.doe@doit.com', 'john', '$2a$10$bw1RuI7qANEwCTMgOYHJMOFcL6cSBQnsoG3VhoD3XU6xj4bbliwoq', 1, TRUE),
-(2, 'mary.jane@wantiwant.com', 'mary', '$2a$12$RIa9VN2983iBgw56ZhaDTuPuY/KkVcSlMEp0kcgq2v/T5KTZ/hety', 1, TRUE),
-(3, 'susan.miller@wantiwant.com', 'susan', '$2a$12$.V8XWbFUfwNQZz/y7CkBwuEz0w6PoilXnQi2aKoqYNrQNSOvfeUZm', 1, TRUE);
+(1, 'john.doe@doit.com', 'john', crypt(:'demo_password', gen_salt('bf', 10)), 1, TRUE),
+(2, 'mary.jane@wantiwant.com', 'mary', crypt(:'demo_password', gen_salt('bf', 10)), 1, TRUE),
+(3, 'susan.miller@wantiwant.com', 'susan', crypt(:'demo_password', gen_salt('bf', 10)), 1, TRUE);
 
 INSERT INTO auth_permission VALUES 
 (1, 'USER'),

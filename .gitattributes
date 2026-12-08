@@ -1,0 +1,5 @@
+# shell scripts run in Linux and need LF line endings
+*.sh text eol=lf
+
+# batch files need CRLF line endings
+*.cmd text eol=crlf

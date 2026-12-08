@@ -1,3 +1,11 @@
+\set ON_ERROR_STOP on
+-- [INFO]: the password is read from the environment variable DB_PASSWORD (needs psql 15 or newer)
+\getenv db_password DB_PASSWORD
+\if :{?db_password}
+\else
+  \warn 'DB_PASSWORD is not set, see README.md'
+  \quit
+\endif
 
 -- <START DATABASE CREATION AND SCHEMA SETUP>
 DROP DATABASE IF EXISTS tutorial_db;
@@ -6,8 +14,8 @@ CREATE DATABASE tutorial_db;
 
 -- set up the role for jdbc called "tutorial_user"
 DROP ROLE IF EXISTS tutorial_user;
--- [INFO]: this user and password is referenced in ./gravel/src/main/resources/application.properties
-CREATE ROLE tutorial_user WITH PASSWORD 'th3-P455word+f0r-Connection';
+-- [INFO]: this user is referenced in ./gravel/src/main/resources/application.properties
+CREATE ROLE tutorial_user WITH PASSWORD :'db_password';
 ALTER ROLE tutorial_user WITH LOGIN;
 GRANT CREATE, CONNECT, TEMPORARY ON DATABASE tutorial_db TO tutorial_user;
 
