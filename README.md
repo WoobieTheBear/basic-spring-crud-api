@@ -5,13 +5,24 @@ This practice project is based on a tutorial by the famous Chad the Tutor. It sh
 
 ## Quick start on Windows
 
-You need WSL 2 and a JDK (17 or newer). Run this in the repository folder:
+You need WSL 2 and a JDK (17 or newer). Open PowerShell in the repository folder and run:
 
-`.\run.cmd`
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run.ps1
+```
 
-`run.cmd` calls `run.ps1` and allows it to run for this one process, so you do not have to change your PowerShell execution policy.
+**Think first:** `-ExecutionPolicy Bypass` allows a script from the internet to run on your computer, without the check that Windows normally does. It applies only to this one call, but the script can do everything your user can do. Read `run.ps1` and `run.sh` before you run them. This is what they do:
 
-The script creates a WSL distro called `postgres-host`, installs PostgreSQL in it, sets up the database and starts the application on http://localhost:8837/black/. Run the tests with `.\run.cmd -Test`. They write incomplete sample data into the same database, so run `.\run.cmd -Reset` afterwards.
+1. `run.ps1` creates a `.env` file with random passwords, if you have none.
+2. It installs a WSL distro called `postgres-host` (Debian), if you have none.
+3. `run.sh` runs as root inside that distro, installs PostgreSQL and creates the database `tutorial_db`.
+4. `run.ps1` starts the application on http://localhost:8837/black/ with the Maven wrapper, which downloads Maven and the dependencies.
+
+You can add these options to the end of the command:
+
+- `-Test` runs the tests instead of the application. They write incomplete sample data into the same database, so use `-Reset` afterwards.
+- `-Reset` deletes the database and creates it again before the start.
+- `-DbOnly` only runs the database, until you press Enter.
 
 You can log in as `john` (USER), `mary` (POWER) or `susan` (ADMIN) with the `DEMO_PASSWORD` from your `.env` file.
 

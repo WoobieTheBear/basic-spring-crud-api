@@ -1,9 +1,8 @@
 # Starts PostgreSQL in the WSL distro "postgres-host" and then the application.
-# Use run.cmd to start it, so the execution policy does not get in the way.
-#   .\run.cmd           start everything
-#   .\run.cmd -Reset    create the database again first (deletes its data)
-#   .\run.cmd -DbOnly   only run the database, until you press Enter
-#   .\run.cmd -Test     run the tests instead of the application
+# See README.md for the command to run it, and read this file before you do.
+#   -Reset    create the database again first (deletes its data)
+#   -DbOnly   only run the database, until you press Enter
+#   -Test     run the tests instead of the application
 param([switch]$Reset, [switch]$DbOnly, [switch]$Test)
 
 $ErrorActionPreference = 'Stop'
